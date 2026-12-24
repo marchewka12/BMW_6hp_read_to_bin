@@ -3,7 +3,9 @@
 **[English](#english)** | **[Polski](#polski)**
 
 ---
-
+<p align="center">
+  <img src="6hp_img.png" alt="BMW GKE215 / GS19D Flash Reader GUI" width="650">
+</p>
 ## English
 
 A simple, **read-only** Windows GUI tool for dumping flash memory from **BMW ZF 6HP 2nd-generation (TU)** automatic transmission control units (**GS19D / GKE215**) over OBD using a **K+DCAN** cable and **EDIABAS**.
