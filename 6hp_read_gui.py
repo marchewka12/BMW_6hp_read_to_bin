@@ -65,6 +65,147 @@ CHUNK_SIZE = 64
 SKIP_RANGE = (0x008000, 0x00E000)
 RETRY_DELAY_SEC = 1.0
 
+STRINGS = {
+    "pl": {
+        "win_title": "GKE215 / GS19D Reader (Tylko odczyt)",
+        "lang_btn": "🌐 English",
+        "header_note": "Narzędzie Read-Only dla BMW ZF 6HP (GS19D)",
+        "sec_cable": "1. Wykrywanie kabla i diagnostyka połączenia",
+        "sec_mode": "2. Zakres pamięci do odczytu",
+        "sec_file": "3. Zapis pliku i sterowanie",
+        "sec_prog": "4. Postęp i dziennik",
+        "btn_refresh": "Odśwież porty",
+        "btn_test": "Testuj połączenie i odczyt 64B",
+        "btn_browse": "Zmień plik...",
+        "btn_start": "▶ Rozpocznij odczyt",
+        "btn_stop": "■ Zatrzymaj",
+        "mode_cal": "Tylko mapy / kalibracje (0x050000 – 0x07FFFF | 192 KB | ok. 3–4 min)",
+        "mode_full": "Pełny obszar 1 MB (0x000000 – 0x0FFFFF | 1 MB | ok. 15–25 min)",
+        "chk_skip": "Pomiń zablokowany sektor 0x008000–0x00DFFF i wypełnij 0xFF (zalecane dla GKE215)",
+        "ecu_idle": "ZUSB / VIN: nie sprawdzono",
+        "ecu_testing": "Testowanie...",
+        "ecu_ok": "Połączono | ZUSB: {zusb} | VIN: {vin}",
+        "ecu_err": "Brak odpowiedzi ze skrzyni",
+        "prog_ready": "Gotowy do pracy",
+        "prog_running": "Postęp: {pct:5.1f}% | Adres: 0x{addr:06X} | Czas: {elapsed}s | Pozostało: ~{eta}s",
+        "prog_done": "{status} | Odczytano: {read_ok} B | Błędów: {failed}",
+        "prog_fatal": "Błąd podczas odczytu",
+        "status_stopped": "ZATRZYMANO PRZEZ UŻYTKOWNIKA",
+        "status_finished": "ZAKOŃCZONO",
+        "cable_checking": "Sprawdzanie kabla...",
+        "obd_found": "obd.ini: {port}",
+        "obd_not_found": "obd.ini: nie znaleziono",
+        "lat_unknown": "nieznany",
+        "warn_latency": "LatencyTimer = {lat} ms (zalecane 1 ms!)",
+        "warn_port": "w obd.ini ustawiono {obd_port}, a kabel jest na {port}",
+        "cable_warn_title": "Kabel K+DCAN wykryty na {port} (wymaga uwagi)",
+        "cable_warn_detail": "{name} | Latency: {lat} | {obd} | Uwaga: {warnings}",
+        "cable_ok_title": "Kabel K+DCAN podłączony i gotowy: {port}",
+        "cable_ok_detail": "{name} | Latency: {lat} | {obd}",
+        "cable_other_title": "Brak kabla FTDI (wykryto inne porty: {ports})",
+        "cable_other_detail": "Jeśli używasz innego kabla niż FTDI, sprawdź {obd}",
+        "cable_none_title": "Nie wykryto podłączonego kabla K+DCAN (USB)",
+        "cable_none_detail": "Podłącz kabel USB do laptopa | {obd}",
+        "err_py64_log": "[BŁĄD] Wykryto Pythona 64-bitowego! EDIABAS (api32.dll) wymaga Pythona 32-bitowego (x86).",
+        "err_pydiabas_log": "[BŁĄD] Brak biblioteki PyDIABAS ({err}). Zainstaluj: pip install pydiabas",
+        "err_py64_title": "Błędna wersja Pythona",
+        "err_py64_msg": "Używasz Pythona 64-bitowego.\n\nEDIABAS (api32.dll) działa wyłącznie z Pythonem 32-bitowym (x86).",
+        "err_pydiabas_title": "Brak PyDIABAS",
+        "err_pydiabas_msg": "Nie można załadować biblioteki pydiabas.\nZainstaluj: pip install pydiabas\n\nSzczegóły: {err}",
+        "err_no_filename_title": "Brak nazwy pliku",
+        "err_no_filename_msg": "Podaj poprawną ścieżkę pliku wynikowego .bin.",
+        "dialog_save_title": "Wybierz plik wynikowy .bin",
+        "filetype_bin": "Pliki binarne",
+        "filetype_all": "Wszystkie pliki",
+        "log_test_start": "=== TEST POŁĄCZENIA I ODCZYTU 64B ===",
+        "log_dump_start": "--- START: 0x{start:06X} -> 0x{end:06X} | Plik: {path} ---",
+        "log_skip_zusb": "[UWAGA] Pominięto odczyt ZUSB ({err})",
+        "log_stopping": "Zatrzymywanie po bieżącym bloku...",
+        "log_block_err": "[BŁĄD] 0x{s:06X}..0x{e:06X} -> 0xFF ({err})",
+        "log_test_ok": "[OK] ZUSB: {zusb} | VIN: {vin} | Data: {datum}",
+        "log_test_64_ok": "[SUKCES] Odczytano pełne {len_cal}B pod 0x050000 oraz {len_boot}B pod 0x000000!",
+        "log_test_err": "[BŁĄD TESTU] {err}",
+        "log_fatal": "[BŁĄD] {err}",
+        "log_summary": "=== {status} ===\nPlik: {path}\nOdczytano OK: {read_ok} B | Pominięto: {skipped} B | Błędne bloki: {failed}",
+        "msg_test_ok_title": "Test OK",
+        "msg_test_ok_body": "Połączenie i odczyt pełnych 64 bajtów (w tym 0x00) działa!\n\n0x050000: {len_cal} B\n0x000000: {len_boot} B\n\nMożesz rozpocząć zrzut.",
+        "msg_test_err_title": "Błąd połączenia",
+        "msg_test_err_body": "Nie udało się połączyć z {ecu}:\n{err}",
+        "msg_done_title": "Gotowe",
+        "msg_done_body": "Zrzut zakończony!\n\nPlik: {path}\nOdczytano OK: {read_ok} bajtów\nBłędne bloki: {failed}",
+        "msg_err_title": "Błąd",
+    },
+    "en": {
+        "win_title": "GKE215 / GS19D Reader (Read-Only)",
+        "lang_btn": "🌐 Polski",
+        "header_note": "Read-Only Flash Dumper for BMW ZF 6HP (GS19D)",
+        "sec_cable": "1. Cable Detection & Connection Test",
+        "sec_mode": "2. Memory Read Range",
+        "sec_file": "3. Output File & Controls",
+        "sec_prog": "4. Progress & Log",
+        "btn_refresh": "Refresh ports",
+        "btn_test": "Test connection & 64B read",
+        "btn_browse": "Browse...",
+        "btn_start": "▶ Start dump",
+        "btn_stop": "■ Stop",
+        "mode_cal": "Calibration / Maps only (0x050000 – 0x07FFFF | 192 KB | ~3–4 min)",
+        "mode_full": "Full 1 MB dump (0x000000 – 0x0FFFFF | 1 MB | ~15–25 min)",
+        "chk_skip": "Skip locked sector 0x008000–0x00DFFF & pad with 0xFF (recommended for GKE215)",
+        "ecu_idle": "ZUSB / VIN: not checked",
+        "ecu_testing": "Testing...",
+        "ecu_ok": "Connected | ZUSB: {zusb} | VIN: {vin}",
+        "ecu_err": "No response from TCU",
+        "prog_ready": "Ready",
+        "prog_running": "Progress: {pct:5.1f}% | Address: 0x{addr:06X} | Elapsed: {elapsed}s | ETA: ~{eta}s",
+        "prog_done": "{status} | Read OK: {read_ok} B | Errors: {failed}",
+        "prog_fatal": "Error during dump",
+        "status_stopped": "STOPPED BY USER",
+        "status_finished": "FINISHED",
+        "cable_checking": "Checking cable...",
+        "obd_found": "obd.ini: {port}",
+        "obd_not_found": "obd.ini: not found",
+        "lat_unknown": "unknown",
+        "warn_latency": "LatencyTimer = {lat} ms (1 ms recommended!)",
+        "warn_port": "obd.ini is set to {obd_port}, cable is on {port}",
+        "cable_warn_title": "K+DCAN cable detected on {port} (check settings)",
+        "cable_warn_detail": "{name} | Latency: {lat} | {obd} | Warning: {warnings}",
+        "cable_ok_title": "K+DCAN cable connected & ready: {port}",
+        "cable_ok_detail": "{name} | Latency: {lat} | {obd}",
+        "cable_other_title": "No FTDI cable (other ports found: {ports})",
+        "cable_other_detail": "If using a non-FTDI adapter, verify {obd}",
+        "cable_none_title": "No K+DCAN (USB) cable detected",
+        "cable_none_detail": "Plug USB cable into laptop | {obd}",
+        "err_py64_log": "[ERROR] 64-bit Python detected! EDIABAS (api32.dll) requires 32-bit (x86) Python.",
+        "err_pydiabas_log": "[ERROR] PyDIABAS library missing ({err}). Install via: pip install pydiabas",
+        "err_py64_title": "Wrong Python Architecture",
+        "err_py64_msg": "You are running 64-bit Python.\n\nEDIABAS (api32.dll) works with 32-bit (x86) Python only.",
+        "err_pydiabas_title": "Missing PyDIABAS",
+        "err_pydiabas_msg": "Cannot load pydiabas.\nInstall via: pip install pydiabas\n\nDetails: {err}",
+        "err_no_filename_title": "Invalid filename",
+        "err_no_filename_msg": "Please enter a valid .bin output file path.",
+        "dialog_save_title": "Select output .bin file",
+        "filetype_bin": "Binary files",
+        "filetype_all": "All files",
+        "log_test_start": "=== CONNECTION & 64B READ TEST ===",
+        "log_dump_start": "--- START: 0x{start:06X} -> 0x{end:06X} | File: {path} ---",
+        "log_skip_zusb": "[WARN] Skipped ZUSB read ({err})",
+        "log_stopping": "Stopping after current chunk...",
+        "log_block_err": "[ERROR] 0x{s:06X}..0x{e:06X} -> 0xFF ({err})",
+        "log_test_ok": "[OK] ZUSB: {zusb} | VIN: {vin} | Date: {datum}",
+        "log_test_64_ok": "[SUCCESS] Read full {len_cal}B at 0x050000 and {len_boot}B at 0x000000!",
+        "log_test_err": "[TEST ERROR] {err}",
+        "log_fatal": "[ERROR] {err}",
+        "log_summary": "=== {status} ===\nFile: {path}\nRead OK: {read_ok} B | Skipped: {skipped} B | Failed blocks: {failed}",
+        "msg_test_ok_title": "Test OK",
+        "msg_test_ok_body": "Connection and full 64-byte read (including 0x00 bytes) succeeded!\n\n0x050000: {len_cal} B\n0x000000: {len_boot} B\n\nYou can start dumping now.",
+        "msg_test_err_title": "Connection Error",
+        "msg_test_err_body": "Failed to communicate with {ecu}:\n{err}",
+        "msg_done_title": "Done",
+        "msg_done_body": "Dump complete!\n\nFile: {path}\nRead OK: {read_ok} bytes\nFailed blocks: {failed}",
+        "msg_err_title": "Error",
+    },
+}
+
 
 def is_python_32bit() -> bool:
     return struct.calcsize("P") * 8 == 32
@@ -202,18 +343,18 @@ def read_mem_chunk(ediabas: PyDIABAS, addr: int, size: int) -> bytes:
         raise RuntimeError(f"JOB_STATUS={job_status!r}")
     raw = res.get("DATEN")
     if not isinstance(raw, (bytes, bytearray)):
-        raise RuntimeError(f"Brak lub zły typ DATEN: {type(raw)}")
+        raise RuntimeError(f"Invalid DATEN type: {type(raw)}")
     if len(raw) != size:
-        raise RuntimeError(f"Otrzymano {len(raw)} bajtów zamiast {size}")
+        raise RuntimeError(f"Got {len(raw)} bytes instead of {size}")
     return bytes(raw)
 
 
 class GKE215DumperApp:
     def __init__(self, root: tk.Tk) -> None:
         self.root = root
-        self.root.title("GKE215 / GS19D Reader (Tylko odczyt)")
-        self.root.geometry("760x630")
-        self.root.minsize(680, 540)
+        self.lang = "pl"
+        self.root.geometry("770x650")
+        self.root.minsize(690, 560)
 
         self.msg_queue: queue.Queue = queue.Queue()
         self.worker_thread: threading.Thread | None = None
@@ -221,29 +362,48 @@ class GKE215DumperApp:
         self.is_busy = False
         self.custom_file_chosen = False
 
+        self.ecu_state: tuple = ("ecu_idle",)
+        self.prog_state: tuple = ("prog_ready",)
+
         self.mode_var = tk.StringVar(value="cal")
         self.skip_var = tk.BooleanVar(value=True)
         self.output_var = tk.StringVar(value="")
-        self.cable_status_var = tk.StringVar(value="Sprawdzanie kabla...")
+        self.cable_status_var = tk.StringVar(value="")
         self.cable_detail_var = tk.StringVar(value="")
-        self.ecu_info_var = tk.StringVar(value="ZUSB / VIN: nie sprawdzono")
+        self.ecu_info_var = tk.StringVar(value="")
         self.progress_var = tk.DoubleVar(value=0.0)
-        self.progress_text_var = tk.StringVar(value="Gotowy do pracy")
+        self.progress_text_var = tk.StringVar(value="")
 
         self._build_ui()
+        self._apply_language()
         self._on_mode_change()
         self._check_environment()
         self.refresh_cable_status()
         self._schedule_cable_poll()
         self.root.after(100, self._process_queue)
 
+    def tr(self, key: str, **kwargs) -> str:
+        text = STRINGS[self.lang][key]
+        return text.format(**kwargs) if kwargs else text
+
     def _build_ui(self) -> None:
         pad = {"padx": 10, "pady": 6}
 
-        cable_frame = ttk.LabelFrame(self.root, text="1. Wykrywanie kabla i diagnostyka połączenia")
-        cable_frame.pack(fill="x", **pad)
+        # --- Górny pasek z przyciskiem języka ---
+        header_bar = ttk.Frame(self.root)
+        header_bar.pack(fill="x", padx=10, pady=(8, 0))
 
-        top_row = ttk.Frame(cable_frame)
+        self.header_label = ttk.Label(header_bar, font=("Segoe UI", 9), foreground="#555555")
+        self.header_label.pack(side="left")
+
+        self.lang_btn = ttk.Button(header_bar, command=self.toggle_language)
+        self.lang_btn.pack(side="right")
+
+        # --- Sekcja 1: Wykrywanie kabla ---
+        self.cable_frame = ttk.LabelFrame(self.root)
+        self.cable_frame.pack(fill="x", **pad)
+
+        top_row = ttk.Frame(self.cable_frame)
         top_row.pack(fill="x", padx=8, pady=(6, 2))
 
         self.status_dot = tk.Label(top_row, text="●", font=("Segoe UI", 14), fg="gray")
@@ -252,81 +412,127 @@ class GKE215DumperApp:
         ttk.Label(top_row, textvariable=self.cable_status_var, font=("Segoe UI", 10, "bold")).pack(
             side="left", fill="x", expand=True
         )
-        ttk.Button(top_row, text="Odśwież porty", command=self.refresh_cable_status).pack(side="right")
+        self.refresh_btn = ttk.Button(top_row, command=self.refresh_cable_status)
+        self.refresh_btn.pack(side="right")
 
-        ttk.Label(cable_frame, textvariable=self.cable_detail_var, foreground="#444444").pack(
+        ttk.Label(self.cable_frame, textvariable=self.cable_detail_var, foreground="#444444").pack(
             anchor="w", padx=28, pady=(0, 4)
         )
 
-        ecu_row = ttk.Frame(cable_frame)
+        ecu_row = ttk.Frame(self.cable_frame)
         ecu_row.pack(fill="x", padx=8, pady=(2, 8))
 
-        self.test_btn = ttk.Button(
-            ecu_row,
-            text="Testuj połączenie i odczyt 64B",
-            command=self.start_test_job,
-        )
+        self.test_btn = ttk.Button(ecu_row, command=self.start_test_job)
         self.test_btn.pack(side="left")
 
         ttk.Label(ecu_row, textvariable=self.ecu_info_var, font=("Segoe UI", 9, "bold")).pack(
             side="left", padx=12
         )
 
-        mode_frame = ttk.LabelFrame(self.root, text="2. Zakres pamięci do odczytu")
-        mode_frame.pack(fill="x", **pad)
+        # --- Sekcja 2: Zakres odczytu ---
+        self.mode_frame = ttk.LabelFrame(self.root)
+        self.mode_frame.pack(fill="x", **pad)
 
-        ttk.Radiobutton(
-            mode_frame,
-            text="Tylko mapy / kalibracje (0x050000 – 0x07FFFF | 192 KB | ok. 3–4 min)",
+        self.rb_cal = ttk.Radiobutton(
+            self.mode_frame,
             variable=self.mode_var,
             value="cal",
             command=self._on_mode_change,
-        ).pack(anchor="w", padx=10, pady=(6, 2))
+        )
+        self.rb_cal.pack(anchor="w", padx=10, pady=(6, 2))
 
-        ttk.Radiobutton(
-            mode_frame,
-            text="Pełny obszar 1 MB (0x000000 – 0x0FFFFF | 1 MB | ok. 15–25 min)",
+        self.rb_full = ttk.Radiobutton(
+            self.mode_frame,
             variable=self.mode_var,
             value="full",
             command=self._on_mode_change,
-        ).pack(anchor="w", padx=10, pady=2)
-
-        self.skip_chk = ttk.Checkbutton(
-            mode_frame,
-            text="Pomiń zablokowany sektor 0x008000–0x00DFFF i wypełnij 0xFF (zalecane dla GKE215)",
-            variable=self.skip_var,
         )
+        self.rb_full.pack(anchor="w", padx=10, pady=2)
+
+        self.skip_chk = ttk.Checkbutton(self.mode_frame, variable=self.skip_var)
         self.skip_chk.pack(anchor="w", padx=26, pady=(2, 8))
 
-        file_frame = ttk.LabelFrame(self.root, text="3. Zapis pliku i sterowanie")
-        file_frame.pack(fill="x", **pad)
+        # --- Sekcja 3: Plik wynikowy i sterowanie ---
+        self.file_frame = ttk.LabelFrame(self.root)
+        self.file_frame.pack(fill="x", **pad)
 
-        file_row = ttk.Frame(file_frame)
+        file_row = ttk.Frame(self.file_frame)
         file_row.pack(fill="x", padx=8, pady=(8, 4))
 
         ttk.Entry(file_row, textvariable=self.output_var).pack(side="left", fill="x", expand=True, padx=(0, 6))
-        self.browse_btn = ttk.Button(file_row, text="Zmień plik...", command=self.choose_output_file)
+        self.browse_btn = ttk.Button(file_row, command=self.choose_output_file)
         self.browse_btn.pack(side="right")
 
-        btn_row = ttk.Frame(file_frame)
+        btn_row = ttk.Frame(self.file_frame)
         btn_row.pack(fill="x", padx=8, pady=(4, 8))
 
-        self.start_btn = ttk.Button(btn_row, text="▶ Rozpocznij odczyt", command=self.start_dump)
+        self.start_btn = ttk.Button(btn_row, command=self.start_dump)
         self.start_btn.pack(side="left", padx=(0, 8))
 
-        self.stop_btn = ttk.Button(btn_row, text="■ Zatrzymaj", command=self.stop_dump, state="disabled")
+        self.stop_btn = ttk.Button(btn_row, command=self.stop_dump, state="disabled")
         self.stop_btn.pack(side="left")
 
-        prog_frame = ttk.LabelFrame(self.root, text="4. Postęp i dziennik")
-        prog_frame.pack(fill="both", expand=True, **pad)
+        # --- Sekcja 4: Postęp i log ---
+        self.prog_frame = ttk.LabelFrame(self.root)
+        self.prog_frame.pack(fill="both", expand=True, **pad)
 
-        self.progressbar = ttk.Progressbar(prog_frame, variable=self.progress_var, maximum=100.0)
+        self.progressbar = ttk.Progressbar(self.prog_frame, variable=self.progress_var, maximum=100.0)
         self.progressbar.pack(fill="x", padx=8, pady=(8, 2))
 
-        ttk.Label(prog_frame, textvariable=self.progress_text_var).pack(anchor="w", padx=8, pady=(0, 6))
+        ttk.Label(self.prog_frame, textvariable=self.progress_text_var).pack(anchor="w", padx=8, pady=(0, 6))
 
-        self.log_box = scrolledtext.ScrolledText(prog_frame, height=13, state="disabled", font=("Consolas", 9))
+        self.log_box = scrolledtext.ScrolledText(self.prog_frame, height=13, state="disabled", font=("Consolas", 9))
         self.log_box.pack(fill="both", expand=True, padx=8, pady=(0, 8))
+
+    def toggle_language(self) -> None:
+        self.lang = "en" if self.lang == "pl" else "pl"
+        self._apply_language()
+        self.refresh_cable_status()
+
+    def _apply_language(self) -> None:
+        self.root.title(self.tr("win_title"))
+        self.header_label.configure(text=self.tr("header_note"))
+        self.lang_btn.configure(text=self.tr("lang_btn"))
+
+        self.cable_frame.configure(text=self.tr("sec_cable"))
+        self.mode_frame.configure(text=self.tr("sec_mode"))
+        self.file_frame.configure(text=self.tr("sec_file"))
+        self.prog_frame.configure(text=self.tr("sec_prog"))
+
+        self.refresh_btn.configure(text=self.tr("btn_refresh"))
+        self.test_btn.configure(text=self.tr("btn_test"))
+        self.browse_btn.configure(text=self.tr("btn_browse"))
+        self.start_btn.configure(text=self.tr("btn_start"))
+        self.stop_btn.configure(text=self.tr("btn_stop"))
+
+        self.rb_cal.configure(text=self.tr("mode_cal"))
+        self.rb_full.configure(text=self.tr("mode_full"))
+        self.skip_chk.configure(text=self.tr("chk_skip"))
+
+        self._render_ecu_state()
+        self._render_prog_state()
+
+    def _render_ecu_state(self) -> None:
+        kind = self.ecu_state[0]
+        if kind == "ecu_ok":
+            _, zusb, vin = self.ecu_state
+            self.ecu_info_var.set(self.tr("ecu_ok", zusb=zusb, vin=vin))
+        else:
+            self.ecu_info_var.set(self.tr(kind))
+
+    def _render_prog_state(self) -> None:
+        kind = self.prog_state[0]
+        if kind == "prog_running":
+            _, pct, addr, elapsed, eta = self.prog_state
+            self.progress_text_var.set(
+                self.tr("prog_running", pct=pct, addr=addr, elapsed=int(elapsed), eta=int(eta))
+            )
+        elif kind == "prog_done":
+            _, stopped, read_ok, failed_cnt = self.prog_state
+            status = self.tr("status_stopped") if stopped else self.tr("status_finished")
+            self.progress_text_var.set(self.tr("prog_done", status=status, read_ok=read_ok, failed=failed_cnt))
+        else:
+            self.progress_text_var.set(self.tr(kind))
 
     def _log(self, text: str) -> None:
         self.log_box.configure(state="normal")
@@ -336,21 +542,18 @@ class GKE215DumperApp:
 
     def _check_environment(self) -> None:
         if not is_python_32bit():
-            self._log("[BŁĄD] Wykryto Pythona 64-bitowego! EDIABAS (api32.dll) wymaga Pythona 32-bitowego (x86).")
+            self._log(self.tr("err_py64_log"))
         if PyDIABAS is None:
-            self._log(f"[BŁĄD] Brak biblioteki PyDIABAS ({PYDIABAS_IMPORT_ERROR}). Zainstaluj: pip install pydiabas")
+            self._log(self.tr("err_pydiabas_log", err=PYDIABAS_IMPORT_ERROR))
 
     def _validate_ediabas_ready(self) -> bool:
         if not is_python_32bit():
-            messagebox.showerror(
-                "Błędna wersja Pythona",
-                "Używasz Pythona 64-bitowego.\n\nEDIABAS (api32.dll) działa wyłącznie z Pythonem 32-bitowym (x86).",
-            )
+            messagebox.showerror(self.tr("err_py64_title"), self.tr("err_py64_msg"))
             return False
         if PyDIABAS is None:
             messagebox.showerror(
-                "Brak PyDIABAS",
-                f"Nie można załadować biblioteki pydiabas.\n\nSzczegóły: {PYDIABAS_IMPORT_ERROR}",
+                self.tr("err_pydiabas_title"),
+                self.tr("err_pydiabas_msg", err=PYDIABAS_IMPORT_ERROR),
             )
             return False
         return True
@@ -359,14 +562,14 @@ class GKE215DumperApp:
         is_full = self.mode_var.get() == "full"
         self.skip_chk.configure(state="normal" if is_full else "disabled")
         if not self.custom_file_chosen:
-            name = "GKE215_dump_1MB.bin" if is_full else "GKE215_kalibracja_0x50000_0x7FFFF.bin"
+            name = "GKE215_dump_1MB.bin" if is_full else "GKE215_cal_0x50000_0x7FFFF.bin"
             self.output_var.set(str(Path(name).resolve()))
 
     def choose_output_file(self) -> None:
         chosen = filedialog.asksaveasfilename(
-            title="Wybierz plik wynikowy .bin",
+            title=self.tr("dialog_save_title"),
             defaultextension=".bin",
-            filetypes=[("Pliki binarne", "*.bin"), ("Wszystkie pliki", "*.*")],
+            filetypes=[(self.tr("filetype_bin"), "*.bin"), (self.tr("filetype_all"), "*.*")],
             initialfile=Path(self.output_var.get()).name,
         )
         if chosen:
@@ -378,39 +581,47 @@ class GKE215DumperApp:
         ftdi = info["ftdi_cables"]
         others = info["other_ports"]
         obd_port = info["obd_port"]
-        obd_text = f"obd.ini: {obd_port}" if obd_port else "obd.ini: nie znaleziono"
+        obd_text = self.tr("obd_found", port=obd_port) if obd_port else self.tr("obd_not_found")
 
         if ftdi:
             cable = ftdi[0]
             port = cable["port"]
             latency = cable["latency"]
-            lat_text = f"{latency} ms" if latency is not None else "nieznany"
+            lat_text = f"{latency} ms" if latency is not None else self.tr("lat_unknown")
 
             warnings = []
             if latency is not None and latency != 1:
-                warnings.append(f"LatencyTimer = {latency} ms (zalecane 1 ms!)")
+                warnings.append(self.tr("warn_latency", lat=latency))
             if obd_port and obd_port != port:
-                warnings.append(f"w obd.ini ustawiono {obd_port}, a kabel jest na {port}")
+                warnings.append(self.tr("warn_port", obd_port=obd_port, port=port))
 
             if warnings:
                 self.status_dot.configure(fg="#d97706")
-                self.cable_status_var.set(f"Kabel K+DCAN wykryty na {port} (wymaga uwagi)")
+                self.cable_status_var.set(self.tr("cable_warn_title", port=port))
                 self.cable_detail_var.set(
-                    f"{cable['friendly_name']} | Latency: {lat_text} | {obd_text} | Uwaga: {'; '.join(warnings)}"
+                    self.tr(
+                        "cable_warn_detail",
+                        name=cable["friendly_name"],
+                        lat=lat_text,
+                        obd=obd_text,
+                        warnings="; ".join(warnings),
+                    )
                 )
             else:
                 self.status_dot.configure(fg="#16a34a")
-                self.cable_status_var.set(f"Kabel K+DCAN podłączony i gotowy: {port}")
-                self.cable_detail_var.set(f"{cable['friendly_name']} | Latency: {lat_text} | {obd_text}")
+                self.cable_status_var.set(self.tr("cable_ok_title", port=port))
+                self.cable_detail_var.set(
+                    self.tr("cable_ok_detail", name=cable["friendly_name"], lat=lat_text, obd=obd_text)
+                )
         elif others:
             ports_str = ", ".join(p["port"] for p in others)
             self.status_dot.configure(fg="#d97706")
-            self.cable_status_var.set(f"Brak kabla FTDI (wykryto inne porty: {ports_str})")
-            self.cable_detail_var.set(f"Jeśli używasz innego kabla niż FTDI, sprawdź {obd_text}")
+            self.cable_status_var.set(self.tr("cable_other_title", ports=ports_str))
+            self.cable_detail_var.set(self.tr("cable_other_detail", obd=obd_text))
         else:
             self.status_dot.configure(fg="#dc2626")
-            self.cable_status_var.set("Nie wykryto podłączonego kabla K+DCAN (USB)")
-            self.cable_detail_var.set(f"Podłącz kabel USB do laptopa | {obd_text}")
+            self.cable_status_var.set(self.tr("cable_none_title"))
+            self.cable_detail_var.set(self.tr("cable_none_detail", obd=obd_text))
 
     def _schedule_cable_poll(self) -> None:
         if not self.is_busy:
@@ -428,8 +639,9 @@ class GKE215DumperApp:
         if self.is_busy or not self._validate_ediabas_ready():
             return
         self._set_busy(True)
-        self.ecu_info_var.set("Testowanie...")
-        self._log("=== TEST POŁĄCZENIA I ODCZYTU 64B ===")
+        self.ecu_state = ("ecu_testing",)
+        self._render_ecu_state()
+        self._log(self.tr("log_test_start"))
         self.worker_thread = threading.Thread(target=self._run_test_worker, daemon=True)
         self.worker_thread.start()
 
@@ -458,7 +670,7 @@ class GKE215DumperApp:
 
         out_path = Path(self.output_var.get().strip())
         if not out_path.name:
-            messagebox.showwarning("Brak nazwy pliku", "Podaj poprawną ścieżkę pliku wynikowego .bin.")
+            messagebox.showwarning(self.tr("err_no_filename_title"), self.tr("err_no_filename_msg"))
             return
 
         if self.mode_var.get() == "cal":
@@ -471,7 +683,7 @@ class GKE215DumperApp:
         self.stop_event.clear()
         self.progress_var.set(0.0)
         self._set_busy(True)
-        self._log(f"--- START: 0x{start_addr:06X} -> 0x{end_addr - 1:06X} | Plik: {out_path} ---")
+        self._log(self.tr("log_dump_start", start=start_addr, end=end_addr - 1, path=out_path))
 
         self.worker_thread = threading.Thread(
             target=self._run_dump_worker,
@@ -483,7 +695,7 @@ class GKE215DumperApp:
     def stop_dump(self) -> None:
         if self.is_busy:
             self.stop_event.set()
-            self._log("Zatrzymywanie po bieżącym bloku...")
+            self._log(self.tr("log_stopping"))
 
     def _run_dump_worker(
         self,
@@ -504,7 +716,7 @@ class GKE215DumperApp:
                     aif = ed.job(ecu=ECU_NAME, job="aif_lesen")
                     self.msg_queue.put(("test_aif_ok", (aif.get("AIF_ZB_NR"), aif.get("AIF_FG_NR"), aif.get("AIF_DATUM"))))
                 except Exception as exc:
-                    self.msg_queue.put(("log", f"[UWAGA] Pominięto odczyt ZUSB ({exc})"))
+                    self.msg_queue.put(("log_tr", ("log_skip_zusb", {"err": str(exc)})))
 
                 out_path.parent.mkdir(parents=True, exist_ok=True)
                 with out_path.open("wb") as f:
@@ -533,8 +745,8 @@ class GKE215DumperApp:
                                 else:
                                     failed.append((addr, addr + size - 1, str(err)))
                                     self.msg_queue.put((
-                                        "log",
-                                        f"[BŁĄD] 0x{addr:06X}..0x{addr + size - 1:06X} -> 0xFF ({err})",
+                                        "log_tr",
+                                        ("log_block_err", {"s": addr, "e": addr + size - 1, "err": str(err)}),
                                     ))
                                     time.sleep(RETRY_DELAY_SEC)
                                     try:
@@ -569,51 +781,63 @@ class GKE215DumperApp:
                 kind, payload = self.msg_queue.get_nowait()
                 if kind == "log":
                     self._log(payload)
+                elif kind == "log_tr":
+                    tkey, targs = payload
+                    self._log(self.tr(tkey, **targs))
                 elif kind == "test_aif_ok":
                     zusb, vin, datum = payload
-                    self.ecu_info_var.set(f"Połączono | ZUSB: {zusb} | VIN: {vin}")
-                    self._log(f"[OK] ZUSB: {zusb} | VIN: {vin} | Data: {datum}")
+                    self.ecu_state = ("ecu_ok", zusb, vin)
+                    self._render_ecu_state()
+                    self._log(self.tr("log_test_ok", zusb=zusb, vin=vin, datum=datum))
                 elif kind == "test_ok":
                     self._set_busy(False)
                     len_cal, len_boot = payload
-                    self._log(f"[SUKCES] Odczytano pełne {len_cal}B pod 0x050000 oraz {len_boot}B pod 0x000000!")
+                    self._log(self.tr("log_test_64_ok", len_cal=len_cal, len_boot=len_boot))
                     messagebox.showinfo(
-                        "Test OK",
-                        f"Połączenie i odczyt pełnych 64 bajtów (w tym 0x00) działa!\n\n"
-                        f"0x050000: {len_cal} B\n0x000000: {len_boot} B\n\nMożesz rozpocząć zrzut.",
+                        self.tr("msg_test_ok_title"),
+                        self.tr("msg_test_ok_body", len_cal=len_cal, len_boot=len_boot),
                     )
                 elif kind == "test_err":
-                    self.ecu_info_var.set("Brak odpowiedzi ze skrzyni")
-                    self._log(f"[BŁĄD TESTU] {payload}")
+                    self.ecu_state = ("ecu_err",)
+                    self._render_ecu_state()
+                    self._log(self.tr("log_test_err", err=payload))
                     self._set_busy(False)
-                    messagebox.showerror("Błąd połączenia", f"Nie udało się połączyć z {ECU_NAME}:\n{payload}")
+                    messagebox.showerror(
+                        self.tr("msg_test_err_title"),
+                        self.tr("msg_test_err_body", ecu=ECU_NAME, err=payload),
+                    )
                 elif kind == "progress":
                     pct, last_addr, elapsed, eta = payload
                     self.progress_var.set(pct)
-                    self.progress_text_var.set(
-                        f"Postęp: {pct:5.1f}% | Adres: 0x{last_addr:06X} | "
-                        f"Czas: {int(elapsed)}s | Pozostało: ~{int(eta)}s"
-                    )
+                    self.prog_state = ("prog_running", pct, last_addr, elapsed, eta)
+                    self._render_prog_state()
                 elif kind == "dump_done":
                     stopped, path_str, read_ok, skipped, failed = payload
                     self._set_busy(False)
-                    status = "ZATRZYMANO PRZEZ UŻYTKOWNIKA" if stopped else "ZAKOŃCZONO"
-                    self.progress_text_var.set(f"{status} | Odczytano: {read_ok} B | Błędów: {len(failed)}")
+                    self.prog_state = ("prog_done", stopped, read_ok, len(failed))
+                    self._render_prog_state()
+                    status = self.tr("status_stopped") if stopped else self.tr("status_finished")
                     self._log(
-                        f"=== {status} ===\n"
-                        f"Plik: {path_str}\n"
-                        f"Odczytano OK: {read_ok} B | Pominięto: {skipped} B | Błędne bloki: {len(failed)}"
+                        self.tr(
+                            "log_summary",
+                            status=status,
+                            path=path_str,
+                            read_ok=read_ok,
+                            skipped=skipped,
+                            failed=len(failed),
+                        )
                     )
                     if not stopped:
                         messagebox.showinfo(
-                            "Gotowe",
-                            f"Zrzut zakończony!\n\nPlik: {path_str}\nOdczytano OK: {read_ok} bajtów\nBłędne bloki: {len(failed)}",
+                            self.tr("msg_done_title"),
+                            self.tr("msg_done_body", path=path_str, read_ok=read_ok, failed=len(failed)),
                         )
                 elif kind == "dump_fatal":
                     self._set_busy(False)
-                    self.progress_text_var.set("Błąd podczas odczytu")
-                    self._log(f"[BŁĄD] {payload}")
-                    messagebox.showerror("Błąd", payload)
+                    self.prog_state = ("prog_fatal",)
+                    self._render_prog_state()
+                    self._log(self.tr("log_fatal", err=payload))
+                    messagebox.showerror(self.tr("msg_err_title"), payload)
         except queue.Empty:
             pass
         finally:
